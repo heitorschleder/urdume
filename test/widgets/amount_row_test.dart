@@ -29,17 +29,51 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('a pending amount is muted and announced as processing', (tester) async {
+  testWidgets('a pending amount says "Processing" in words and reads as money out once', (tester) async {
     final handle = tester.ensureSemantics();
     await pumpKit(
       tester,
-      const AmountRow(title: 'Pix to Bruno Souza', subtitle: 'Processing', amountMinor: 1000, direction: AmountDirection.pending),
+      const AmountRow(
+        title: 'Pix to Bruno Souza',
+        subtitle: 'Bruno Souza',
+        amountMinor: 1000,
+        direction: AmountDirection.pending,
+        trailingCaption: '14:20',
+      ),
       palette: UrdumePalette.balaio,
     );
     expect(find.text('− R\$ 10,00'), findsOneWidget);
     expect(textColor(tester, '− R\$ 10,00'), UrdumePalette.balaio.textMuted);
-    expect(find.bySemanticsLabel(RegExp('processing, R\\\$ 10,00')), findsOneWidget);
+    expect(find.text('Processing · Bruno Souza'), findsOneWidget);
+    expect(find.bySemanticsLabel('Pix to Bruno Souza, Bruno Souza, processing, money out, R\$ 10,00, 14:20'), findsOneWidget);
     handle.dispose();
+  });
+
+  testWidgets('a pending amount without a subtitle still shows "Processing"', (tester) async {
+    await pumpKit(tester, const AmountRow(title: 'Pix to Bruno Souza', amountMinor: 1000, direction: AmountDirection.pending));
+    expect(find.text('Processing'), findsOneWidget);
+  });
+
+  testWidgets('the amount sits flush with the right padding', (tester) async {
+    await pumpKit(
+      tester,
+      const AmountRow(title: 'Pix from Ana Lima', amountMinor: 100, direction: AmountDirection.incoming, trailingCaption: '09:12'),
+    );
+    expect(tester.getTopRight(find.text('+ R\$ 1,00')).dx, 390 - UrdumeTokens.space4);
+    expect(tester.getTopRight(find.text('09:12')).dx, 390 - UrdumeTokens.space4);
+  });
+
+  testWidgets('a long caption is cut instead of overflowing at 390 px', (tester) async {
+    await pumpKit(
+      tester,
+      const AmountRow(
+        title: 'Pix to Bruno Souza',
+        amountMinor: 123456789,
+        direction: AmountDirection.outgoing,
+        trailingCaption: 'Scheduled for tomorrow morning at 09:00 local time',
+      ),
+    );
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('long title and subtitle are cut with an ellipsis at 390 px', (tester) async {

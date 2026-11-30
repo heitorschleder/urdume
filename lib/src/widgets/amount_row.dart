@@ -4,7 +4,8 @@ import '../money.dart';
 import '../palette.dart';
 import '../tokens.dart';
 
-/// Which way money moved. [pending] is money out that is not confirmed yet.
+/// Which way money moved. [pending] is money out that is not confirmed yet;
+/// the row says "Processing" in words for it.
 enum AmountDirection { incoming, outgoing, pending }
 
 /// One movement in a statement: title and optional subtitle on the left,
@@ -38,8 +39,11 @@ class AmountRow extends StatelessWidget {
     final (sign, color, spoken) = switch (direction) {
       AmountDirection.incoming => ('+', p.successFg, 'money in'),
       AmountDirection.outgoing => ('−', p.text, 'money out'),
-      AmountDirection.pending => ('−', p.textMuted, 'processing'),
+      AmountDirection.pending => ('−', p.textMuted, 'processing, money out'),
     };
+    final shownSubtitle = direction == AmountDirection.pending
+        ? (subtitle == null ? 'Processing' : 'Processing · $subtitle')
+        : subtitle;
     final small = Theme.of(context).textTheme.bodySmall;
     return Semantics(
       label: [title, ?subtitle, spoken, formatBrl(amountMinor), ?caption].join(', '),
@@ -47,47 +51,63 @@ class AmountRow extends StatelessWidget {
       container: true,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: UrdumeTokens.space4, vertical: UrdumeTokens.space3),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: UrdumeTokens.textMd, fontWeight: FontWeight.w500),
-                  ),
-                  if (subtitle != null) ...[
-                    const SizedBox(height: 2),
-                    Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: small),
-                  ],
-                ],
-              ),
-            ),
-            const SizedBox(width: UrdumeTokens.space3),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final rowWidth = constraints.maxWidth;
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  '$sign ${formatBrl(amountMinor)}',
-                  textAlign: TextAlign.right,
-                  style: TextStyle(
-                    fontSize: UrdumeTokens.textMd,
-                    fontWeight: FontWeight.w600,
-                    color: color,
-                    fontFeatures: UrdumeTokens.tabular,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: UrdumeTokens.textMd, fontWeight: FontWeight.w500),
+                      ),
+                      if (shownSubtitle != null) ...[
+                        const SizedBox(height: 2),
+                        Text(shownSubtitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: small),
+                      ],
+                    ],
                   ),
                 ),
-                if (caption != null) ...[
-                  const SizedBox(height: 2),
-                  Text(caption, textAlign: TextAlign.right, style: small?.copyWith(fontFeatures: UrdumeTokens.tabular)),
-                ],
+                const SizedBox(width: UrdumeTokens.space3),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      '$sign ${formatBrl(amountMinor)}',
+                      textAlign: TextAlign.right,
+                      style: TextStyle(
+                        fontSize: UrdumeTokens.textMd,
+                        fontWeight: FontWeight.w600,
+                        color: color,
+                        fontFeatures: UrdumeTokens.tabular,
+                      ),
+                    ),
+                    if (caption != null) ...[
+                      const SizedBox(height: 2),
+                      // The amount keeps its full width; a long caption takes at
+                      // most a third of the row and is cut.
+                      ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: rowWidth / 3),
+                        child: Text(
+                          caption,
+                          textAlign: TextAlign.right,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: small?.copyWith(fontFeatures: UrdumeTokens.tabular),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
               ],
-            ),
-          ],
+            );
+          },
         ),
       ),
     );

@@ -18,6 +18,14 @@ void main() {
     expect(style.side!.resolve({})!.color, UrdumePalette.balaio.borderStrong);
   });
 
+  test('small body text stays muted after the body colour is applied', () {
+    for (final palette in [UrdumePalette.vintem, UrdumePalette.balaio]) {
+      final theme = buildUrdumeTheme(palette);
+      expect(theme.textTheme.bodySmall!.color, palette.textMuted);
+      expect(theme.textTheme.bodyMedium!.color, palette.text);
+    }
+  });
+
   test('the default theme is Vintém', () {
     expect(buildUrdumeTheme().extension<UrdumePalette>(), UrdumePalette.vintem);
   });

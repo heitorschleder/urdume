@@ -158,7 +158,7 @@ class _SpecimenPageState extends State<SpecimenPage> {
               children: [
                 AmountRow(
                   title: 'Pix to Bruno Souza',
-                  subtitle: 'Processing',
+                  subtitle: 'Bruno Souza',
                   amountMinor: 1000,
                   direction: AmountDirection.pending,
                   trailingCaption: '14:20',

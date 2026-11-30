@@ -24,7 +24,20 @@ void main() {
     test('digits fill from the right', () => expect(type('12345').text, '123,45'));
     test('groups thousands', () => expect(type('123456789').text, '1.234.567,89'));
     test('drops non-digits', () => expect(type('1a2,3').text, '1,23'));
-    test('caps at nine digits', () => expect(type('1234567890').text, '1.234.567,89'));
+    test('a tenth digit is refused, keeping the amount as it was', () {
+      final value = AmountInputFormatter().formatEditUpdate(
+        const TextEditingValue(text: '1.234.567,89'),
+        const TextEditingValue(text: '1.234.567,890', selection: TextSelection.collapsed(offset: 13)),
+      );
+      expect(value.text, '1.234.567,89');
+    });
+    test('pasting more than nine digits is refused instead of cut', () {
+      final value = AmountInputFormatter().formatEditUpdate(
+        const TextEditingValue(text: '25,00'),
+        const TextEditingValue(text: 'R\$ 12.345.678,90', selection: TextSelection.collapsed(offset: 16)),
+      );
+      expect(value.text, '25,00');
+    });
     test('empty stays empty', () => expect(type('').text, ''));
     test('zeros alone stay empty', () => expect(type('000').text, ''));
     test('pasted currency text keeps only its digits', () => expect(type('R\$ 1.234,56').text, '1.234,56'));

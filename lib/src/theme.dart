@@ -58,12 +58,13 @@ ThemeData buildUrdumeTheme([UrdumePalette palette = UrdumePalette.vintem]) {
           titleSmall: const TextStyle(fontSize: UrdumeTokens.textMd, fontWeight: FontWeight.w600, height: 1.45),
           bodyLarge: const TextStyle(fontSize: UrdumeTokens.textLg, height: 1.45),
           bodyMedium: const TextStyle(fontSize: UrdumeTokens.textMd, height: 1.45),
-          bodySmall: TextStyle(fontSize: UrdumeTokens.textSm, height: 1.45, color: p.textMuted),
           labelLarge: buttonText,
           labelMedium: const TextStyle(fontSize: UrdumeTokens.textSm, fontWeight: FontWeight.w500),
           labelSmall: const TextStyle(fontSize: UrdumeTokens.textXs, fontWeight: FontWeight.w500, letterSpacing: 0.2),
         )
-        .apply(bodyColor: p.text, displayColor: p.text),
+        .apply(bodyColor: p.text, displayColor: p.text)
+        // apply() paints bodySmall with displayColor; captions stay muted.
+        .copyWith(bodySmall: TextStyle(fontSize: UrdumeTokens.textSm, height: 1.45, color: p.textMuted)),
     appBarTheme: AppBarTheme(
       backgroundColor: p.surface,
       foregroundColor: p.text,
