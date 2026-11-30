@@ -12,4 +12,5 @@ export 'src/widgets/detail_row.dart';
 export 'src/widgets/notice.dart';
 export 'src/widgets/panel.dart';
 export 'src/widgets/sandbox_label.dart';
+export 'src/widgets/screen_app_bar.dart';
 export 'src/widgets/section_label.dart';

@@ -11,6 +11,13 @@ void main() {
     expect(theme.colorScheme.outline, UrdumePalette.balaio.borderStrong);
   });
 
+  test('segmented buttons use the 4 px corners and the strong border, not a pill', () {
+    final style = buildUrdumeTheme(UrdumePalette.balaio).segmentedButtonTheme.style!;
+    final shape = style.shape!.resolve({})! as RoundedRectangleBorder;
+    expect(shape.borderRadius, UrdumeTokens.borderRadius);
+    expect(style.side!.resolve({})!.color, UrdumePalette.balaio.borderStrong);
+  });
+
   test('the default theme is Vintém', () {
     expect(buildUrdumeTheme().extension<UrdumePalette>(), UrdumePalette.vintem);
   });

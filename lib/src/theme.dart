@@ -119,6 +119,17 @@ ThemeData buildUrdumeTheme([UrdumePalette palette = UrdumePalette.vintem]) {
         foregroundColor: p.accent,
       ),
     ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: SegmentedButton.styleFrom(
+        shape: shape,
+        minimumSize: buttonSize,
+        textStyle: buttonText,
+        foregroundColor: p.text,
+        selectedForegroundColor: p.accentHover,
+        selectedBackgroundColor: p.accentSubtle,
+        side: BorderSide(color: p.borderStrong),
+      ),
+    ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: p.surface,
