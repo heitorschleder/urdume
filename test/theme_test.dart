@@ -1,0 +1,41 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:urdume/urdume.dart';
+
+void main() {
+  test('the theme carries its palette and maps it to the colour scheme', () {
+    final theme = buildUrdumeTheme(UrdumePalette.balaio);
+    expect(theme.extension<UrdumePalette>(), UrdumePalette.balaio);
+    expect(theme.colorScheme.primary, UrdumePalette.balaio.accent);
+    expect(theme.scaffoldBackgroundColor, UrdumePalette.balaio.bg);
+    expect(theme.colorScheme.outline, UrdumePalette.balaio.borderStrong);
+  });
+
+  test('the default theme is Vintém', () {
+    expect(buildUrdumeTheme().extension<UrdumePalette>(), UrdumePalette.vintem);
+  });
+
+  testWidgets('a widget under a plain ThemeData still gets a palette', (tester) async {
+    late UrdumePalette palette;
+    await tester.pumpWidget(MaterialApp(
+      theme: ThemeData(),
+      home: Builder(builder: (context) {
+        palette = UrdumePalette.of(context);
+        return const SizedBox();
+      }),
+    ));
+    expect(palette, UrdumePalette.vintem);
+  });
+
+  testWidgets('UrdumePalette.of reads the palette of the surrounding theme', (tester) async {
+    late UrdumePalette palette;
+    await tester.pumpWidget(MaterialApp(
+      theme: buildUrdumeTheme(UrdumePalette.balaio),
+      home: Builder(builder: (context) {
+        palette = UrdumePalette.of(context);
+        return const SizedBox();
+      }),
+    ));
+    expect(palette, UrdumePalette.balaio);
+  });
+}
