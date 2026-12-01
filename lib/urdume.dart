@@ -20,4 +20,5 @@ export 'src/widgets/sandbox_label.dart';
 export 'src/widgets/screen_app_bar.dart';
 export 'src/widgets/section_label.dart';
 export 'src/widgets/status_chip.dart';
+export 'src/widgets/transaction_tile.dart';
 export 'src/widgets/urdume_icon.dart';
