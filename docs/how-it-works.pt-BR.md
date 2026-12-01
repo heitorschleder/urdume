@@ -40,6 +40,29 @@ nulo. É um padrão razoável para um kit interno; um teste garante isso.
 `ScreenAppBar` limita o próprio conteúdo à mesma largura, então título e ações ficam alinhados com a
 coluna, não nas pontas da janela. Os testes medem isso em 390 px e 1440 px.
 
+## Ícones e os widgets da carteira
+
+O dono pediu telas mais ricas, com ícones. O kit usa o `flutter_lucide` 1.84.0, fixado na versão
+exata: é a mesma versão do Lucide que o Trama usa no React, então o ícone de "Pix enviado" ou de
+"falhou" é o mesmo no site e no celular. O pacote reexporta `LucideIcons` para o app não precisar de
+outra dependência de ícones.
+
+`UrdumeIcon` resolve duas coisas: o tamanho vem da escala (14, 16, 20, 24 px) e a acessibilidade
+fica certa por padrão. Sem `label`, o ícone é decoração ao lado de um texto e o leitor de tela o
+ignora; com `label`, ele é lido como imagem com aquele nome. Ícone nunca carrega significado
+sozinho.
+
+Os widgets novos são os blocos da tela inicial da carteira (U5): `BalanceCard` (o único bloco com
+sombra, na cor da marca), `QuickActionBar` (atalhos com alvo de toque de 48 px), `TransactionTile`
+(uma `AmountRow` com o ícone do tipo: Pix recebido, Pix enviado, cartão, estorno), `StatusChip`,
+`UrdumeAvatar` e `EmptyState`. O `TransactionTile` é lido como "Pix enviado, Pix para Bruno
+Souza, processando, saída, R$ 10,00, 14:20" — o tipo vem primeiro, e a direção do dinheiro está em
+palavras e no sinal, não só na cor.
+
+O kit também passou para o Flutter 3.50.1, porque a carteira já estava nele: nessa versão o
+Material e o Cupertino viraram os pacotes `material_ui` e `cupertino_ui`. Detalhes na
+[ADR 0002](adr/0002-icons-and-wallet-widgets.md).
+
 ## O que ficou de fora
 
 As linhas de extrato do app dependem dos modelos da carteira (`StatementLine`, `Transfer`). O kit leva só
