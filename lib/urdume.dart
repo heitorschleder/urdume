@@ -2,6 +2,7 @@
 /// Balaio Flutter apps.
 library;
 
+export 'package:flutter_lucide/flutter_lucide.dart' show LucideIcons;
 export 'src/money.dart';
 export 'src/palette.dart';
 export 'src/theme.dart';
@@ -14,3 +15,5 @@ export 'src/widgets/panel.dart';
 export 'src/widgets/sandbox_label.dart';
 export 'src/widgets/screen_app_bar.dart';
 export 'src/widgets/section_label.dart';
+export 'src/widgets/status_chip.dart';
+export 'src/widgets/urdume_icon.dart';
