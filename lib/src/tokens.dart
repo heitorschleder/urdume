@@ -31,6 +31,38 @@ abstract final class UrdumeTokens {
   /// Widest a dialog gets, so its text stays a readable measure on desktop.
   static const dialogMax = 400.0;
 
+  // Icons (Lucide glyphs; same scale as Trama's --icon-*)
+  static const iconSm = 14.0;
+  static const iconMd = 16.0;
+  static const iconLg = 20.0;
+  static const iconXl = 24.0;
+
+  // Avatars
+  static const avatarSm = 24.0;
+  static const avatarMd = 32.0;
+  static const avatarLg = 40.0;
+
+  /// Radius that turns any box into a pill or a circle.
+  static const radiusFull = 999.0;
+
+  /// Smallest height or width of anything tappable.
+  static const minTap = 48.0;
+
+  /// State changes (hover, press, selection); never longer than 200 ms.
+  static const durationFast = Duration(milliseconds: 150);
+
+  /// Elevation level 1: cards that stand above the page (the balance card).
+  static const shadow1 = [
+    BoxShadow(color: Color(0x14000000), blurRadius: 2, offset: Offset(0, 1)),
+    BoxShadow(color: Color(0x0F000000), blurRadius: 3, offset: Offset(0, 1)),
+  ];
+
+  /// Elevation level 2: menus and sheets over content.
+  static const shadow2 = [
+    BoxShadow(color: Color(0x1A000000), blurRadius: 12, offset: Offset(0, 4)),
+    BoxShadow(color: Color(0x0F000000), blurRadius: 4, offset: Offset(0, 2)),
+  ];
+
   /// Digits of equal width so amounts line up in columns.
   static const tabular = [FontFeature.tabularFigures()];
 }

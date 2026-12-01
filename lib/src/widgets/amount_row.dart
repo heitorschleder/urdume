@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../money.dart';
 import '../palette.dart';
@@ -21,6 +21,8 @@ class AmountRow extends StatelessWidget {
     required this.amountMinor,
     required this.direction,
     this.trailingCaption,
+    this.leading,
+    this.spokenKind,
   });
 
   final String title;
@@ -31,11 +33,19 @@ class AmountRow extends StatelessWidget {
   final AmountDirection direction;
   final String? trailingCaption;
 
+  /// Shown before the text, top-aligned (e.g. a transaction type icon).
+  final Widget? leading;
+
+  /// What kind of movement this is ("Pix sent"); read first by screen readers.
+  final String? spokenKind;
+
   @override
   Widget build(BuildContext context) {
     final p = UrdumePalette.of(context);
     final subtitle = this.subtitle;
     final caption = trailingCaption;
+    final leading = this.leading;
+    final kind = spokenKind;
     final (sign, color, spoken) = switch (direction) {
       AmountDirection.incoming => ('+', p.successFg, 'money in'),
       AmountDirection.outgoing => ('−', p.text, 'money out'),
@@ -46,7 +56,7 @@ class AmountRow extends StatelessWidget {
         : subtitle;
     final small = Theme.of(context).textTheme.bodySmall;
     return Semantics(
-      label: [title, ?subtitle, spoken, formatBrl(amountMinor), ?caption].join(', '),
+      label: [?kind, title, ?subtitle, spoken, formatBrl(amountMinor), ?caption].join(', '),
       excludeSemantics: true,
       container: true,
       child: Padding(
@@ -57,6 +67,7 @@ class AmountRow extends StatelessWidget {
             return Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (leading != null) ...[leading, const SizedBox(width: UrdumeTokens.space3)],
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
