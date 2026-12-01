@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The colours of one product. Neutral greys carry the interface; one accent
 /// marks actions and focus. Status colours come in background/foreground pairs

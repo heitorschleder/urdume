@@ -81,7 +81,7 @@ All names, keys and amounts in it are sample data.
 
 ## Tests
 
-Flutter 3.35.7, pinned in `.fvmrc` (use [fvm](https://fvm.app) or a matching `flutter`).
+Flutter 3.50.1, pinned in `.fvmrc` (use [fvm](https://fvm.app) or a matching `flutter`).
 
 ```bash
 fvm flutter analyze && fvm flutter test                 # kit
