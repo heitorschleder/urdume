@@ -80,6 +80,7 @@ void main() {
   testWidgets('shows the wallet widgets with sample data', (tester) async {
     await pumpSpecimen(tester, const Size(390, 844));
     expect(find.text('R\$ 1.500,00'), findsOneWidget);
+    expect(find.descendant(of: find.byType(BalanceCard).first, matching: find.byType(SandboxLabel)), findsOneWidget);
     expect(find.byType(QuickAction), findsNWidgets(4));
     for (final kind in TransactionKind.values) {
       expect(find.byWidgetPredicate((w) => w is TransactionTile && w.kind == kind), findsWidgets);

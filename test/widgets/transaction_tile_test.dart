@@ -9,13 +9,37 @@ BoxDecoration iconCircle(WidgetTester tester) => tester
     .decoration! as BoxDecoration;
 
 void main() {
-  test('each kind has a label, an icon and a direction', () {
-    expect([for (final k in TransactionKind.values) k.label], ['Pix received', 'Pix sent', 'Card payment', 'Refund']);
+  test('each kind has a label, an icon and a default direction', () {
+    expect(
+      [for (final k in TransactionKind.values) k.label],
+      ['Pix received', 'Pix sent', 'Card payment', 'Refund', 'Account entry'],
+    );
     expect(
       [for (final k in TransactionKind.values) k.icon],
-      [LucideIcons.arrow_down_left, LucideIcons.arrow_up_right, LucideIcons.credit_card, LucideIcons.undo_2],
+      [
+        LucideIcons.arrow_down_left,
+        LucideIcons.arrow_up_right,
+        LucideIcons.credit_card,
+        LucideIcons.undo_2,
+        LucideIcons.arrow_left_right,
+      ],
     );
-    expect([for (final k in TransactionKind.values) k.incoming], [true, false, false, true]);
+    expect([for (final k in TransactionKind.values) k.incoming], [true, false, false, true, false]);
+  });
+
+  testWidgets('an account entry takes its direction from the caller', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pumpKit(
+      tester,
+      const Column(children: [
+        TransactionTile(kind: TransactionKind.other, incoming: true, title: 'Sample opening deposit', amountMinor: 100000),
+        TransactionTile(kind: TransactionKind.other, incoming: false, title: 'Sample fee', amountMinor: 150),
+      ]),
+    );
+    expect(find.text('+ R\$ 1.000,00'), findsOneWidget);
+    expect(find.text('− R\$ 1,50'), findsOneWidget);
+    expect(find.bySemanticsLabel('Account entry, Sample opening deposit, money in, R\$ 1.000,00'), findsOneWidget);
+    handle.dispose();
   });
 
   testWidgets('a Pix received is money in with its icon', (tester) async {

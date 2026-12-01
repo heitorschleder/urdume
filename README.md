@@ -25,7 +25,7 @@ same on the web and on the phone.
 | `LucideIcons`, `UrdumeIcon` | Lucide 1.84.0 (same release as Trama) at 14/16/20/24 px; hidden from screen readers unless given a `label` |
 | `BalanceCard` | The balance on an accent surface with a level-1 shadow; `null` shows a loading bar |
 | `QuickAction`, `QuickActionBar` | Icon-and-label shortcuts sharing a row; 48 px targets, disabled when `onPressed` is null |
-| `TransactionTile`, `TransactionKind` | A statement line with an icon per type: Pix received, Pix sent, card payment, refund |
+| `TransactionTile`, `TransactionKind` | A statement line with an icon per type: Pix received, Pix sent, card payment, refund, or any other account entry (direction given by the caller) |
 | `StatusChip`, `StatusTone` | Status label with an icon per tone (same icons as Trama's `StatusBadge`) |
 | `UrdumeAvatar`, `initials` | Initials in a circle, read as the person's name |
 | `EmptyState` | Icon, what is missing, and the next step |

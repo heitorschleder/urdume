@@ -33,7 +33,11 @@ longer exports `CupertinoPageTransitionsBuilder`, which `buildUrdumeTheme` uses.
   balance card uses `shadow1`; `shadow2` is for menus and sheets. Panels stay flat with a border.
 - `TransactionTile` is an `AmountRow` with a leading icon and the kind read first by screen
   readers ("Pix sent, …"). Money in (Pix received, refund) gets the success pair; money out the
-  neutral pair. The sign and the words carry the direction; colour reinforces it.
+  neutral pair. The sign and the words carry the direction; colour reinforces it. Entries that are
+  none of these (an opening deposit, a fee) use `TransactionKind.other` ("Account entry") and pass
+  their direction as `incoming`, because the wallet API reports them as `OTHER` with a direction.
+- `QuickAction` gets its tap and focus semantics from its `InkWell` (screen readers can activate
+  it) and draws a 2 px focus-colour outline on its tile when focused from the keyboard.
 
 ## Consequences
 

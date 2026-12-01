@@ -52,7 +52,10 @@ class BalanceCard extends StatelessWidget {
                                 child: Container(
                                   width: 120,
                                   height: 28,
-                                  decoration: BoxDecoration(color: p.accentHover, borderRadius: UrdumeTokens.borderRadius),
+                                  decoration: BoxDecoration(
+                                    color: Color.alphaBlend(p.textInverse.withAlpha(0x88), p.accent),
+                                    borderRadius: UrdumeTokens.borderRadius,
+                                  ),
                                 ),
                               )
                             : FittedBox(

@@ -107,7 +107,11 @@ class _SpecimenPageState extends State<SpecimenPage> {
           ),
           gap,
           const SectionLabel('Balance card'),
-          const BalanceCard(balanceMinor: _sampleBalance, caption: 'Sample account · Agency 0001'),
+          const BalanceCard(
+            balanceMinor: _sampleBalance,
+            caption: 'Sample account · Agency 0001',
+            trailing: SandboxLabel(),
+          ),
           const SizedBox(height: UrdumeTokens.space4),
           QuickActionBar(
             actions: [
@@ -156,6 +160,14 @@ class _SpecimenPageState extends State<SpecimenPage> {
                   subtitle: 'Card •••• 4242',
                   amountMinor: 4990,
                   trailingCaption: '08:47',
+                ),
+                Divider(),
+                TransactionTile(
+                  kind: TransactionKind.other,
+                  incoming: true,
+                  title: 'Sample opening deposit',
+                  amountMinor: 100000,
+                  trailingCaption: 'Mon',
                 ),
               ],
             ),

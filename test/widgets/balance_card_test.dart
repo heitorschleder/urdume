@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:urdume/urdume.dart';
 
 import '../helpers.dart';
+import '../palette_test.dart' show contrast;
 
 BoxDecoration cardBox(WidgetTester tester) => tester
     .widget<Container>(find.descendant(of: find.byType(BalanceCard), matching: find.byType(Container)).first)
@@ -42,4 +43,16 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.text('R\$ 1.000.000.000,00'), findsOneWidget);
   });
+
+  for (final (name, p) in [('vintem', UrdumePalette.vintem), ('balaio', UrdumePalette.balaio)]) {
+    testWidgets('the loading bar stands out from the accent (3:1) in $name', (tester) async {
+      await pumpKit(tester, const BalanceCard(balanceMinor: null), palette: p);
+      final bar = tester
+          .widgetList<Container>(find.descendant(of: find.byType(BalanceCard), matching: find.byType(Container)))
+          .map((c) => c.decoration)
+          .whereType<BoxDecoration>()
+          .firstWhere((d) => d.color != p.accent);
+      expect(contrast(bar.color!, p.accent), greaterThanOrEqualTo(3));
+    });
+  }
 }
